@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recruter Aya — AKADIZ</title>
+<meta name="description" content="Recrutez Aya, l'assistante IA qui répond à vos clients sur WhatsApp, prend les commandes et vous envoie le rapport de vos ventes chaque soir.">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="favicon.png" alt="">AKADIZ</a>
+    <nav>
+      <a href="index.html#aya">Aya</a>
+      <a href="index.html#methode">Méthode</a>
+      <a class="keep" href="index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap recruit">
+  <div class="recruit-intro">
+    <span class="eyebrow">Recruter Aya</span>
+    <h1>Aya rejoint votre équipe.</h1>
+    <p class="lead">Remplissez ce formulaire et cliquez sur <strong>Valider</strong>. Notre équipe reçoit votre demande et vous contacte sur WhatsApp pour mettre Aya à votre disposition.</p>
+    <ol class="mini-steps">
+      <li><strong>Vous remplissez</strong> le formulaire (1 minute).</li>
+      <li><strong>Nous vous contactons</strong> sur WhatsApp.</li>
+      <li><strong>Aya est mise à votre disposition</strong>, avec vos produits et vos prix.</li>
+    </ol>
+    <p class="note">Essai gratuit jusqu'au 31 janvier 2027.</p>
+  </div>
+
+  <form id="demande" class="form-card" novalidate>
+    <label for="nom">Prénom et nom *</label>
+    <input id="nom" name="nom" autocomplete="name" maxlength="80" required>
+
+    <label for="whatsapp">Numéro WhatsApp *</label>
+    <input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="07 00 00 00 00" maxlength="30" required>
+
+    <label for="commerce">Nom du commerce *</label>
+    <input id="commerce" name="commerce" autocomplete="organization" maxlength="100" required>
+
+    <label for="activite">Activité *</label>
+    <select id="activite" name="activite" required>
+      <option value="">Choisir…</option>
+      <option>Restaurant / fast-food</option>
+      <option>Boutique</option>
+      <option>Vente en ligne</option>
+      <option>Livraison</option>
+      <option>Autre</option>
+    </select>
+
+    <label for="commune">Ville ou commune</label>
+    <input id="commune" name="commune" placeholder="Cocody, Yopougon, Bamako…" maxlength="80">
+
+    <label for="besoin">Ce qu'Aya doit faire pour vous <span class="opt">(facultatif)</span></label>
+    <textarea id="besoin" name="besoin" rows="3" maxlength="600" placeholder="Ex. répondre aux clients le soir, prendre les commandes, le rapport des ventes…"></textarea>
+
+    <div class="hp" aria-hidden="true"><label for="site_web">Site web</label><input id="site_web" name="site_web" tabindex="-1" autocomplete="off"></div>
+
+    <label class="check"><input id="consentement" name="consentement" type="checkbox" required>
+      <span>J'accepte qu'AKADIZ me contacte sur WhatsApp au sujet de ma demande. <a href="politique-confidentialite.html#formulaire">En savoir plus</a></span></label>
+
+    <p class="form-error" id="err" role="alert" hidden></p>
+    <button type="submit" class="cta submit" id="btn">Valider</button>
+  </form>
+
+  <div class="form-card done" id="ok" hidden>
+    <div class="done-ic">✓</div>
+    <h2>Merci, <span id="ok-nom"></span> !</h2>
+    <p>Votre demande est bien reçue. Notre équipe vous contacte sur WhatsApp pour mettre Aya à votre disposition.</p>
+    <a class="cta" href="index.html">Retour à l'accueil</a>
+  </div>
+
+  <div class="form-card done" id="fallback" hidden>
+    <h2>Une dernière étape</h2>
+    <p>Notre serveur n'a pas répondu. Pour ne pas perdre votre demande, envoyez-la directement sur WhatsApp : le message est déjà rédigé.</p>
+    <a class="cta" id="wa-link" href="#" target="_blank" rel="noopener">Envoyer sur WhatsApp</a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <div>© 2026 AKADIZ — Entreprise individuelle, RCCM Ma-BKO-2025-A-1851<br>Rue 816, Porte 1025, Sema, Faladié, Commune VI, Bamako, Mali · +225 05 66 53 78 78 · +223 76 92 38 51</div>
+    <div><a href="politique-confidentialite.html">Politique de confidentialité</a> · <a href="politique-confidentialite.html#suppression">Suppression des données</a></div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var API = "https://agent-commandes.onrender.com/api/demande";
+  var WA = "2250566537878";
+  var form = document.getElementById("demande"), btn = document.getElementById("btn"), err = document.getElementById("err");
+  var REQUIRED = ["nom", "whatsapp", "commerce", "activite"];
+  var MSG = {nom: "votre nom", whatsapp: "un numéro WhatsApp valide", commerce: "le nom du commerce",
+             activite: "votre activité", consentement: "votre accord pour être contacté"};
+
+  function digits(v) { return (v || "").replace(/\D/g, ""); }
+  function values() {
+    var d = {};
+    ["nom", "whatsapp", "commerce", "activite", "commune", "besoin", "site_web"].forEach(function (k) {
+      d[k] = form.elements[k].value.trim();
+    });
+    d.consentement = form.elements.consentement.checked;
+    d.source = new URLSearchParams(location.search).get("src") || "site";
+    return d;
+  }
+  function mark(fields) {
+    Array.prototype.forEach.call(form.querySelectorAll(".bad"), function (el) { el.classList.remove("bad"); });
+    fields.forEach(function (k) { var el = form.elements[k]; if (el) (el.type === "checkbox" ? el.parentNode : el).classList.add("bad"); });
+    if (fields.length) {
+      err.textContent = "Merci d'indiquer " + fields.map(function (k) { return MSG[k] || k; }).join(", ") + ".";
+      err.hidden = false;
+      var first = form.elements[fields[0]]; if (first && first.focus) first.focus();
+    } else { err.hidden = true; }
+  }
+  function check(d) {
+    var bad = REQUIRED.filter(function (k) { return d[k].length < 2; });
+    var n = digits(d.whatsapp).length;
+    if (bad.indexOf("whatsapp") < 0 && (n < 8 || n > 15)) bad.push("whatsapp");
+    if (!d.consentement) bad.push("consentement");
+    return bad;
+  }
+  function fallback(d) {
+    var text = "Bonjour AKADIZ, je souhaite recruter Aya.\nNom : " + d.nom + "\nCommerce : " + d.commerce +
+      " (" + d.activite + ")" + (d.commune ? "\nVille / commune : " + d.commune : "") +
+      "\nWhatsApp : " + d.whatsapp + (d.besoin ? "\nBesoin : " + d.besoin : "");
+    document.getElementById("wa-link").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(text);
+    form.hidden = true; document.getElementById("fallback").hidden = false;
+    window.scrollTo({top: 0, behavior: "smooth"});
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var d = values(), bad = check(d);
+    mark(bad);
+    if (bad.length) return;
+    btn.disabled = true; btn.textContent = "Envoi en cours…";
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 40000);
+    fetch(API, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(d),
+                signal: ctrl ? ctrl.signal : undefined})
+      .then(function (r) {
+        clearTimeout(timer);
+        if (r.ok) {
+          document.getElementById("ok-nom").textContent = d.nom.split(" ")[0];
+          form.hidden = true; document.getElementById("ok").hidden = false;
+          window.scrollTo({top: 0, behavior: "smooth"});
+          return;
+        }
+        if (r.status === 422) {
+          return r.json().then(function (j) {
+            mark((j.detail && j.detail.champs) || []);
+            btn.disabled = false; btn.textContent = "Valider";
+          });
+        }
+        fallback(d);
+      })
+      .catch(function () { clearTimeout(timer); fallback(d); });
+  });
+})();
+</script>
+</body>
+</html>
