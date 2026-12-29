@@ -107,7 +107,9 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
 .shop .em{font-size:26px;line-height:1}
 .shop b{display:block;font-size:15.5px}
 .shop small{display:block;color:var(--muted);font-size:13px;line-height:1.3}
-.d-tip{margin-top:20px;color:var(--ink-2);font-size:15px;display:flex;gap:10px;align-items:flex-start}
+.d-adapt{margin-top:18px;padding:12px 14px;border-radius:12px;background:#eef0ff;border:1px solid #d9ddfb;color:var(--ink-2);font-size:15px;line-height:1.5}
+.d-adapt strong{color:var(--ink)}
+.d-tip{margin-top:16px;color:var(--ink-2);font-size:15px;display:flex;gap:10px;align-items:flex-start}
 .alert-dot{flex:none;width:14px;height:14px;border-radius:4px;background:#fff3c4;border:1px solid #e9c95b;margin-top:5px}
 .d-more{padding-top:28px}
 .d-more h2{font-size:24px;letter-spacing:-.3px}

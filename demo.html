@@ -18,7 +18,7 @@
 <meta property="og:image:alt" content="Aya répond aux clients sur WhatsApp et prend les commandes">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.png" type="image/png">
-<link rel="stylesheet" href="style.css?v=20261229">
+<link rel="stylesheet" href="style.css?v=20261229b">
 </head>
 <body>
 
@@ -38,13 +38,14 @@
   <div class="d-intro">
     <span class="eyebrow">Démo en direct</span>
     <h1>Testez Aya comme un vrai client.</h1>
-    <p class="lead">Choisissez un commerce, puis écrivez comme sur WhatsApp : demandez un prix, passez une commande, prenez rendez-vous. Aya vous répond en direct.</p>
+    <p class="lead">Choisissez un exemple de commerce, puis écrivez comme sur WhatsApp : demandez un prix, passez une commande, prenez rendez-vous. Aya vous répond en direct.</p>
     <div class="shops" role="group" aria-label="Choisir un commerce">
       <button type="button" class="shop" data-shop="restaurant" aria-pressed="true"><span class="em" aria-hidden="true">🍗</span><span><b>Maquis</b><small>Restaurant, fast-food</small></span></button>
       <button type="button" class="shop" data-shop="mode" aria-pressed="false"><span class="em" aria-hidden="true">👟</span><span><b>Boutique de mode</b><small>Chaussures, vêtements</small></span></button>
       <button type="button" class="shop" data-shop="cosmetiques" aria-pressed="false"><span class="em" aria-hidden="true">🧴</span><span><b>Cosmétiques</b><small>Soins, beauté</small></span></button>
       <button type="button" class="shop" data-shop="salon" aria-pressed="false"><span class="em" aria-hidden="true">💇🏾‍♀️</span><span><b>Salon de coiffure</b><small>Rendez-vous</small></span></button>
     </div>
+    <p class="d-adapt"><strong>Ces 4 commerces sont des exemples.</strong> Aya s'adapte à tout type de commerce : épicerie, pâtisserie, traiteur, téléphonie, quincaillerie, pièces auto, livraison… Elle travaille avec vos produits, vos prix, vos horaires et votre façon de parler.</p>
     <p class="d-tip"><span class="alert-dot" aria-hidden="true"></span>Les cartes jaunes montrent ce que le gérant reçoit sur son WhatsApp pendant que vous parlez à Aya.</p>
   </div>
 
@@ -66,8 +67,7 @@
   <div class="d-more">
     <h2>Sur votre WhatsApp, Aya fait aussi :</h2>
     <ul class="ticks">
-      <li>Comprend les notes vocales et les photos de vos clients</li>
-      <li>Envoie les photos de vos produits et votre catalogue</li>
+      <li>Comprend les notes vocales et les photos de vos clients, et sait en envoyer : réponses en vocal, photos de vos produits, catalogue</li>
       <li>Vous envoie le rapport des ventes chaque soir, avec le fichier Excel</li>
       <li>Envoie la facture PDF et relance les clients</li>
       <li>Vous laisse reprendre la conversation à tout moment</li>
@@ -164,7 +164,7 @@
     Array.prototype.forEach.call(document.querySelectorAll(".shop"), function (b) {
       b.setAttribute("aria-pressed", b.getAttribute("data-shop") === key ? "true" : "false");
     });
-    note("Vous êtes " + SHOPS[key].who + ". Écrivez votre premier message ou touchez une suggestion.");
+    note("Exemple : vous êtes " + SHOPS[key].who + ". Écrivez votre premier message ou touchez une suggestion.");
     renderChips(); setBusy(false);
   }
   function stop(reason) {
