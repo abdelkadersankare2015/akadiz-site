@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Démo Aya : testez l'assistante WhatsApp en direct | AKADIZ</title>
+<meta name="description" content="Testez Aya gratuitement : choisissez un maquis, une boutique de mode, des cosmétiques ou un salon, et écrivez comme un client. Aya répond en direct.">
+<link rel="canonical" href="https://akadiz.net/demo.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AKADIZ">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://akadiz.net/demo.html">
+<meta property="og:title" content="Testez Aya en direct : l'assistante WhatsApp des commerçants">
+<meta property="og:description" content="Jouez le client d'un maquis, d'une boutique, d'une vendeuse de cosmétiques ou d'un salon : Aya répond, prend la commande et prévient le gérant.">
+<meta property="og:image" content="https://akadiz.net/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Aya répond aux clients sur WhatsApp et prend les commandes">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="favicon.png" alt="">AKADIZ</a>
+    <nav>
+      <a href="index.html#services">Services</a>
+      <a href="index.html#aya">Aya</a>
+      <a class="keep" href="demo.html" aria-current="page">Démo</a>
+      <a class="keep" href="recruter-aya.html?src=demo">Recruter Aya</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap demo">
+  <div class="d-intro">
+    <span class="eyebrow">Démo en direct</span>
+    <h1>Testez Aya comme un vrai client.</h1>
+    <p class="lead">Choisissez un commerce, puis écrivez comme sur WhatsApp : demandez un prix, passez une commande, prenez rendez-vous. Aya vous répond en direct.</p>
+    <div class="shops" role="group" aria-label="Choisir un commerce">
+      <button type="button" class="shop" data-shop="restaurant" aria-pressed="true"><span class="em" aria-hidden="true">🍗</span><span><b>Maquis</b><small>Restaurant, fast-food</small></span></button>
+      <button type="button" class="shop" data-shop="mode" aria-pressed="false"><span class="em" aria-hidden="true">👟</span><span><b>Boutique de mode</b><small>Chaussures, vêtements</small></span></button>
+      <button type="button" class="shop" data-shop="cosmetiques" aria-pressed="false"><span class="em" aria-hidden="true">🧴</span><span><b>Cosmétiques</b><small>Soins, beauté</small></span></button>
+      <button type="button" class="shop" data-shop="salon" aria-pressed="false"><span class="em" aria-hidden="true">💇🏾‍♀️</span><span><b>Salon de coiffure</b><small>Rendez-vous</small></span></button>
+    </div>
+    <p class="d-tip"><span class="alert-dot" aria-hidden="true"></span>Les cartes jaunes montrent ce que le gérant reçoit sur son WhatsApp pendant que vous parlez à Aya.</p>
+  </div>
+
+  <section class="wa" aria-label="Conversation avec Aya">
+    <div class="wa-head">
+      <div class="wa-av" aria-hidden="true">A</div>
+      <div><strong id="shop-name">Maquis Chez Awa</strong><small id="shop-status">en ligne</small></div>
+    </div>
+    <div class="wa-body" id="chat" aria-live="polite"></div>
+    <div class="chips" id="chips"></div>
+    <form class="wa-form" id="send">
+      <label for="msg" class="hp">Votre message</label>
+      <input id="msg" autocomplete="off" maxlength="400" placeholder="Écrivez votre message…" enterkeyhint="send">
+      <button type="submit" id="go" aria-label="Envoyer">➤</button>
+    </form>
+    <p class="wa-left" id="left" hidden></p>
+  </section>
+
+  <div class="d-more">
+    <h2>Sur votre WhatsApp, Aya fait aussi :</h2>
+    <ul class="ticks">
+      <li>Comprend les notes vocales et les photos de vos clients</li>
+      <li>Envoie les photos de vos produits et votre catalogue</li>
+      <li>Vous envoie le rapport des ventes chaque soir, avec le fichier Excel</li>
+      <li>Envoie la facture PDF et relance les clients</li>
+      <li>Vous laisse reprendre la conversation à tout moment</li>
+    </ul>
+    <a class="cta" href="recruter-aya.html?src=demo">Avoir Aya sur mon WhatsApp</a>
+    <p class="note">Essai gratuit jusqu'au 31 janvier 2027.</p>
+    <p class="demo-note">Démo : les commandes et rendez-vous sont fictifs et aucun message n'est envoyé. Vos messages servent uniquement à produire les réponses d'Aya et ne sont pas conservés après la conversation : n'y écrivez pas d'informations personnelles. <a href="politique-confidentialite.html#demo">En savoir plus</a></p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <div>© 2026 AKADIZ — Entreprise individuelle · Bamako, Mali<br>+225 05 66 53 78 78 · +223 76 92 38 51</div>
+    <div><a href="politique-confidentialite.html">Politique de confidentialité</a> · <a href="politique-confidentialite.html#suppression">Suppression des données</a></div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var API = "https://agent-commandes.onrender.com/api/demo";
+  var WA = "https://wa.me/2250700121323?text=ESSAI";
+  var SHOPS = {
+    restaurant: {name: "Maquis Chez Awa", who: "un client du Maquis Chez Awa",
+      chips: ["Bonsoir, vous livrez à Cocody ?", "C'est combien le poulet braisé ?", "Je veux 2 garbas pour 13 h", "Vous avez quoi comme boissons ?"]},
+    mode: {name: "Boutique Belle Mode", who: "un client de la Boutique Belle Mode",
+      chips: ["Vous avez les baskets blanches en 42 ?", "La robe en wax est à combien ?", "Vous livrez à Bouaké ?", "Je peux échanger si ça ne va pas ?"]},
+    cosmetiques: {name: "Nadia Beauté", who: "une cliente de Nadia Beauté",
+      chips: ["J'ai la peau sèche, vous conseillez quoi ?", "Le beurre de karité est pur ?", "Je veux 2 savons noirs", "Vous livrez à Yopougon ?"]},
+    salon: {name: "Salon Élégance", who: "une cliente du Salon Élégance",
+      chips: ["Vous faites les tresses ?", "Je veux un rendez-vous samedi à 10 h", "La manucure c'est combien ?", "Vous êtes ouverts lundi ?"]}
+  };
+  var chat = document.getElementById("chat"), chipsBox = document.getElementById("chips");
+  var form = document.getElementById("send"), input = document.getElementById("msg");
+  var go = document.getElementById("go"), leftEl = document.getElementById("left");
+  var statusEl = document.getElementById("shop-status");
+  var shop = "restaurant", session = "", busy = false, ended = false;
+
+  function newId() {
+    var a = new Uint8Array(16);
+    (window.crypto || window.msCrypto).getRandomValues(a);
+    return Array.prototype.map.call(a, function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
+  }
+  function now() {
+    var d = new Date();
+    return ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2);
+  }
+  function scroll() { chat.scrollTop = chat.scrollHeight; }
+  function nb(t) { return String(t).replace(/(\d) (?=\d{3}\b)/g, "$1\u00a0").replace(/(\d) (F|FCFA)\b/g, "$1\u00a0$2"); }
+  function bubble(text, mine) {
+    var el = document.createElement("div");
+    el.className = "msg " + (mine ? "out" : "in");
+    el.textContent = mine ? text : nb(text);
+    var t = document.createElement("small");
+    t.textContent = now() + (mine ? " ✓✓" : "");
+    el.appendChild(t);
+    chat.appendChild(el); scroll();
+  }
+  function alertCard(text) {
+    var el = document.createElement("div");
+    el.className = "alert";
+    var b = document.createElement("b"); b.textContent = "📲 Reçu par le gérant";
+    el.appendChild(b); el.appendChild(document.createTextNode(nb(text)));
+    chat.appendChild(el); scroll();
+  }
+  function note(html) {
+    var el = document.createElement("div");
+    el.className = "hint"; el.innerHTML = html;
+    chat.appendChild(el); scroll();
+  }
+  function typing(on) {
+    var el = document.getElementById("typing");
+    statusEl.textContent = on ? "écrit…" : "en ligne";
+    if (on && !el) {
+      el = document.createElement("div");
+      el.id = "typing"; el.className = "msg in typing";
+      el.innerHTML = "<span></span><span></span><span></span>";
+      chat.appendChild(el); scroll();
+    } else if (!on && el) { el.remove(); }
+  }
+  function setBusy(on) { busy = on; input.disabled = on || ended; go.disabled = on || ended; }
+  function renderChips() {
+    chipsBox.innerHTML = "";
+    SHOPS[shop].chips.forEach(function (c) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "chip"; b.textContent = c;
+      b.addEventListener("click", function () { send(c); });
+      chipsBox.appendChild(b);
+    });
+  }
+  function start(key) {
+    shop = key; session = newId(); ended = false; chat.innerHTML = "";
+    leftEl.hidden = true;
+    document.getElementById("shop-name").textContent = SHOPS[key].name;
+    Array.prototype.forEach.call(document.querySelectorAll(".shop"), function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-shop") === key ? "true" : "false");
+    });
+    note("Vous êtes " + SHOPS[key].who + ". Écrivez votre premier message ou touchez une suggestion.");
+    renderChips(); setBusy(false);
+  }
+  function stop(reason) {
+    ended = true; setBusy(false);
+    if (reason === "conversation") {
+      note("Fin de la démo pour cette conversation. Pour la suite, Aya vous attend sur votre WhatsApp : <a href=\"recruter-aya.html?src=demo\">Avoir Aya sur mon WhatsApp</a>");
+    } else if (reason === "visiteur" || reason === "jour") {
+      note("La démo est très demandée aujourd'hui. Pour continuer, écrivez <strong>ESSAI</strong> sur <a href=\"" + WA + "\" target=\"_blank\" rel=\"noopener\">WhatsApp</a> ou <a href=\"recruter-aya.html?src=demo\">faites votre demande</a>.");
+    } else {
+      note("La démo est momentanément indisponible. Écrivez <strong>ESSAI</strong> sur <a href=\"" + WA + "\" target=\"_blank\" rel=\"noopener\">WhatsApp</a> : notre équipe vous répond.");
+    }
+  }
+  function show(list, i, done) {
+    if (i >= list.length) { done(); return; }
+    setTimeout(function () { list[i](); show(list, i + 1, done); }, i ? 700 : 0);
+  }
+  function send(text) {
+    text = (text || "").trim();
+    if (!text || busy || ended) return;
+    input.value = "";
+    bubble(text, true); setBusy(true);
+    setTimeout(function () { typing(true); }, 350);
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 45000);
+    fetch(API, {method: "POST", headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({session: session, shop: shop, message: text}),
+                signal: ctrl ? ctrl.signal : undefined})
+      .then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (j) { return {status: r.status, body: j}; });
+      })
+      .then(function (res) {
+        clearTimeout(timer); typing(false);
+        if (res.status === 429) { stop((res.body.detail || {}).raison); return; }
+        if (res.status !== 200 || !res.body.ok) { setBusy(false); stop("panne"); return; }
+        var steps = [];
+        (res.body.messages || []).forEach(function (m, i) {
+          if (i) steps.push(function () { typing(true); });
+          steps.push(function () { typing(false); bubble(m, false); });
+        });
+        (res.body.alerts || []).forEach(function (a) { steps.push(function () { alertCard(a); }); });
+        show(steps, 0, function () {
+          setBusy(false);
+          var left = res.body.left;
+          if (left <= 5) { leftEl.hidden = false; leftEl.textContent = left ? left + (left > 1 ? " messages restants" : " message restant") + " dans cette démo" : ""; }
+          if (left === 0) stop("conversation");
+          else if (window.matchMedia("(min-width: 861px)").matches) input.focus();
+        });
+      })
+      .catch(function () { clearTimeout(timer); typing(false); stop("panne"); });
+  }
+
+  form.addEventListener("submit", function (e) { e.preventDefault(); send(input.value); });
+  Array.prototype.forEach.call(document.querySelectorAll(".shop"), function (b) {
+    b.addEventListener("click", function () { if (!busy) start(b.getAttribute("data-shop")); });
+  });
+  var wanted = new URLSearchParams(location.search).get("commerce");
+  start(SHOPS[wanted] ? wanted : "restaurant");
+})();
+</script>
+</body>
+</html>
